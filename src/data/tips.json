@@ -1,0 +1,394 @@
+[
+  {
+    "id": "curriculo-sem-misterio",
+    "area": "Carreira",
+    "title": "Currículo sem mistério",
+    "date": "18 Dez 2026",
+    "summary": "Como destacar resultados reais, projetos pessoais e pausas na carreira com clareza e confiança para recrutadoras.",
+    "imageUrl": "/images/dicas/curriculo-sem-misterio.jpg",
+    "imageAlt": "Caderno e laptop em mesa organizada",
+    "sourceName": "Editorial PinkHub",
+    "paragraphs": [
+      "Um bom currículo não precisa listar todas as tarefas do seu dia a dia: ele funciona melhor quando mostra o impacto do seu trabalho. Sempre que possível, conecte o que você fez a um resultado concreto, como redução de tempo, melhoria de atendimento ou entrega de um projeto.",
+      "Se você passou por uma transição de carreira ou fez uma pausa para estudos ou maternidade, apresente esse período com naturalidade. Cursos recentes, projetos voluntários e freelas ajudam a contar a história da sua evolução profissional.",
+      "Antes de enviar, adapte as palavras-chave do topo do currículo para a vaga desejada — especialmente quando a empresa usa sistemas automáticos de triagem (ATS)."
+    ],
+    "references": [
+      {
+        "label": "PrograMaria — Conteúdos de Carreira e Tecnologia",
+        "url": "https://www.programaria.org/"
+      },
+      {
+        "label": "WoMakersCode — Comunidade e Trilhas Profissionais",
+        "url": "https://womakerscode.org/"
+      },
+      {
+        "label": "Tech Interview Handbook — Guia de Currículo",
+        "url": "https://www.techinterviewhandbook.org/resume/"
+      }
+    ]
+  },
+  {
+    "id": "negociacao-salarial-pratica",
+    "area": "Finanças",
+    "title": "Negociação salarial prática",
+    "date": "15 Dez 2026",
+    "summary": "Pesquise faixas de mercado, prepare seus argumentos e conduza conversas sobre remuneração com tranquilidade.",
+    "imageUrl": "/images/dicas/negociacao-salarial-pratica.jpg",
+    "imageAlt": "Planilha de planejamento salarial",
+    "sourceName": "Editorial PinkHub",
+    "paragraphs": [
+      "Negociar salário começa antes da entrevista final: pesquise faixas para o cargo, porte da empresa e modelo de contratação (CLT ou PJ). Ter um intervalo claro evita respostas improvisadas.",
+      "Considere o pacote completo — benefícios como auxílio-creche, plano de saúde, flexibilidade de horário e verba de estudos fazem diferença real no orçamento mensal.",
+      "Ao responder sobre pretensão, use uma faixa realista baseada em mercado e reforce o valor que você traz para os desafios da equipe."
+    ],
+    "references": [
+      {
+        "label": "Harvard Program on Negotiation — Guias de Negociação",
+        "url": "https://www.pon.harvard.edu/"
+      },
+      {
+        "label": "Levels.fyi — Pesquisa de Faixas Salariais",
+        "url": "https://www.levels.fyi/"
+      },
+      {
+        "label": "Glassdoor — Comparação de Salários e Benefícios",
+        "url": "https://www.glassdoor.com.br/"
+      }
+    ]
+  },
+  {
+    "id": "entrevista-tecnica-calma",
+    "area": "Tecnologia",
+    "title": "Entrevista técnica com calma",
+    "date": "12 Dez 2026",
+    "summary": "Estratégias para pensar em voz alta, fazer boas perguntas e transformar desafios técnicos em conversa colaborativa.",
+    "imageUrl": "/images/dicas/entrevista-tecnica-calma.jpg",
+    "imageAlt": "Mulher participando de chamada de vídeo",
+    "sourceName": "Editorial PinkHub",
+    "paragraphs": [
+      "Em entrevistas técnicas ou cases práticos, quem avalia quer entender como você raciocina diante de problemas reais — não apenas se você decorou uma sintaxe.",
+      "Comece repetindo o enunciado com suas palavras e validando restrições. Perguntar sobre volume de dados, prazos ou perfil da pessoa usuária demonstra maturidade de produto.",
+      "Se travar em algum ponto, verbalize as alternativas que está considerando. Mostrar clareza na comunicação conta tantos pontos quanto a solução final."
+    ],
+    "references": [
+      {
+        "label": "Tech Interview Handbook — Preparação Completa",
+        "url": "https://www.techinterviewhandbook.org/"
+      },
+      {
+        "label": "DEV Community — Artigos sobre Entrevistas (#career)",
+        "url": "https://dev.to/t/career"
+      },
+      {
+        "label": "Roadmap.sh — Guias de Estudo por Área",
+        "url": "https://roadmap.sh/"
+      }
+    ]
+  },
+  {
+    "id": "trabalho-remoto-equilibrio",
+    "area": "Bem-estar",
+    "title": "Rotina saudável no remoto",
+    "date": "09 Dez 2026",
+    "summary": "Pequenos rituais de início e encerramento para proteger sua energia e manter limites saudáveis trabalhando de casa.",
+    "imageUrl": "/images/dicas/trabalho-remoto-equilibrio.jpg",
+    "imageAlt": "Espaço de trabalho iluminado com planta",
+    "sourceName": "Editorial PinkHub",
+    "paragraphs": [
+      "Trabalhar remotamente oferece autonomia, mas pode borrar a fronteira entre descanso e expediente. Definir um ritual simples para abrir e fechar o dia ajuda o cérebro a desacelerar.",
+      "Negocie expectativas de resposta assíncrona com o time e bloqueie na agenda janelas de foco sem reuniões para entregas que exigem concentração profunda.",
+      "Lembre-se de que pausas curtas ao longo da tarde melhoram a qualidade das decisões e previnem esgotamento."
+    ],
+    "references": [
+      {
+        "label": "GitLab Handbook — Guia de Trabalho Assíncrono e Remoto",
+        "url": "https://handbook.gitlab.com/handbook/company/culture/all-remote/"
+      },
+      {
+        "label": "Remotive — Dicas para Trabalho Remoto",
+        "url": "https://remotive.com/blog"
+      }
+    ]
+  },
+  {
+    "id": "portfolio-que-conecta",
+    "area": "Design & Produto",
+    "title": "Portfólio que conecta",
+    "date": "05 Dez 2026",
+    "summary": "Estruture estudos de caso curtos explicando contexto, decisões e aprendizados, mesmo em projetos de estudo.",
+    "imageUrl": "/images/dicas/portfolio-que-conecta.jpg",
+    "imageAlt": "Rascunho de interface em caderno",
+    "sourceName": "Editorial PinkHub",
+    "paragraphs": [
+      "Recrutadoras e lideranças passam poucos minutos em cada portfólio. Um bom estudo de caso vai direto ao ponto: qual era o problema, qual foi o seu papel e o que mudou depois da solução.",
+      "Mesmo projetos acadêmicos ou fictícios ganham força quando você mostra o porquê das escolhas visuais, de acessibilidade ou de fluxo.",
+      "Finalize cada case com aprendizados sinceros — saber o que você faria diferente mostra senso crítico."
+    ],
+    "references": [
+      {
+        "label": "W3C — Diretrizes de Acessibilidade (WCAG)",
+        "url": "https://www.w3.org/WAI/standards-guidelines/wcag/"
+      },
+      {
+        "label": "Nielsen Norman Group — Artigos de UX Research",
+        "url": "https://www.nngroup.com/articles/"
+      }
+    ]
+  },
+  {
+    "id": "redes-de-apoio-carreira",
+    "area": "Comunidade",
+    "title": "O poder das redes de apoio",
+    "date": "01 Dez 2026",
+    "summary": "Onde encontrar comunidades de mulheres, mentorias gratuitas e indicações genuínas para acelerar seus próximos passos.",
+    "imageUrl": "/images/dicas/redes-de-apoio-carreira.jpg",
+    "imageAlt": "Grupo de mulheres conversando em evento",
+    "sourceName": "Editorial PinkHub",
+    "paragraphs": [
+      "Construir carreira não precisa ser um caminho solitário. Comunidades temáticas oferecem troca de experiências, revisão de currículo e vagas compartilhadas antes mesmo de irem para portais abertos.",
+      "Ao participar de grupos, compartilhe também o que você já domina: responder dúvidas de iniciantes fortalece conexões verdadeiras e amplia sua visibilidade.",
+      "Escolha duas ou três comunidades alinhadas à sua área para acompanhar com constância, sem sobrecarga."
+    ],
+    "references": [
+      {
+        "label": "Women Who Code / Comunidades Globais",
+        "url": "https://www.womenwhocode.com/"
+      },
+      {
+        "label": "PyLadies Brasil — Comunidade de Mulheres em Python",
+        "url": "https://brasil.pyladies.com/"
+      },
+      {
+        "label": "PrograMaria — Mais Mulheres na Tecnologia",
+        "url": "https://www.programaria.org/"
+      }
+    ]
+  },
+  {
+    "id": "ext-devto-5328538-building-healthtech-ladies-where-clinical-problems-meet-tech",
+    "area": "Mulheres & Tech",
+    "title": "Building HealthTech Ladies: Where Clinical Problems Meet Technology",
+    "date": "21 Dec 2026",
+    "summary": "Hi, we're Lourdes and Romina, and we're building HealthTech Ladies. Our professional paths are quite...",
+    "imageUrl": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbivia17gekuctih0o7ul.png",
+    "imageAlt": "Building HealthTech Ladies: Where Clinical Problems Meet Technology",
+    "sourceName": "DEV Community",
+    "externalUrl": "https://dev.to/healthtechladies/building-healthtech-ladies-where-clinical-problems-meet-technology-1a7f",
+    "paragraphs": [
+      "Hi, we're Lourdes and Romina, and we're building HealthTech Ladies. Our professional paths are quite...",
+      "Conteúdo selecionado automaticamente de DEV Community (#womenintech) para apoiar sua jornada profissional."
+    ],
+    "references": [
+      {
+        "label": "Artigo original: Building HealthTech Ladies: Where Clinical Problems Meet Technology",
+        "url": "https://dev.to/healthtechladies/building-healthtech-ladies-where-clinical-problems-meet-technology-1a7f"
+      },
+      {
+        "label": "Mais artigos #womenintech no DEV Community",
+        "url": "https://dev.to/t/womenintech"
+      }
+    ]
+  },
+  {
+    "id": "ext-devto-5263597-more-than-code-what-building-sigdelas-taught-me-about-softwa",
+    "area": "Mulheres & Tech",
+    "title": "More Than Code: What Building sigDELAS Taught Me About Software Development",
+    "date": "14 Dec 2026",
+    "summary": "How we turned a challenge involving women's entrepreneurship, tourism, and the creative economy into...",
+    "imageUrl": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fspgtwmn6eegtblg6gv1y.png",
+    "imageAlt": "More Than Code: What Building sigDELAS Taught Me About Software Development",
+    "sourceName": "DEV Community",
+    "externalUrl": "https://dev.to/fllaviacorreia/more-than-code-what-building-sigdelas-taught-me-about-software-development-f45",
+    "paragraphs": [
+      "How we turned a challenge involving women's entrepreneurship, tourism, and the creative economy into...",
+      "Conteúdo selecionado automaticamente de DEV Community (#womenintech) para apoiar sua jornada profissional."
+    ],
+    "references": [
+      {
+        "label": "Artigo original: More Than Code: What Building sigDELAS Taught Me About Software Development",
+        "url": "https://dev.to/fllaviacorreia/more-than-code-what-building-sigdelas-taught-me-about-software-development-f45"
+      },
+      {
+        "label": "Mais artigos #womenintech no DEV Community",
+        "url": "https://dev.to/t/womenintech"
+      }
+    ]
+  },
+  {
+    "id": "ext-devto-5263585-al-m-do-c-digo-construindo-uma-solu-o-de-impacto-social-em-t",
+    "area": "Mulheres & Tech",
+    "title": "Além do código: construindo uma solução de impacto social em três dias de hackathon",
+    "date": "14 Dec 2026",
+    "summary": "Como transformamos um desafio relacionado ao empreendedorismo feminino, turismo e economia criativa...",
+    "imageUrl": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F3fy7e44sasa0q77iy9eq.png",
+    "imageAlt": "Além do código: construindo uma solução de impacto social em três dias de hackathon",
+    "sourceName": "DEV Community",
+    "externalUrl": "https://dev.to/fllaviacorreia/alem-do-codigo-construindo-uma-solucao-de-impacto-social-em-tres-dias-de-hackathon-44fp",
+    "paragraphs": [
+      "Como transformamos um desafio relacionado ao empreendedorismo feminino, turismo e economia criativa...",
+      "Conteúdo selecionado automaticamente de DEV Community (#womenintech) para apoiar sua jornada profissional."
+    ],
+    "references": [
+      {
+        "label": "Artigo original: Além do código: construindo uma solução de impacto social em três dias de hackathon",
+        "url": "https://dev.to/fllaviacorreia/alem-do-codigo-construindo-uma-solucao-de-impacto-social-em-tres-dias-de-hackathon-44fp"
+      },
+      {
+        "label": "Mais artigos #womenintech no DEV Community",
+        "url": "https://dev.to/t/womenintech"
+      }
+    ]
+  },
+  {
+    "id": "ext-devto-5254464-we-understand-our-systems-less-than-we-think",
+    "area": "Carreira",
+    "title": "We Understand Our Systems Less Than We Think",
+    "date": "21 Dec 2026",
+    "summary": "Here's a little experiment for our next design review. Someone asks, \"Do we all know how login works...",
+    "imageUrl": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fvpg4qyfsvwctc15es5iv.png",
+    "imageAlt": "We Understand Our Systems Less Than We Think",
+    "sourceName": "DEV Community",
+    "externalUrl": "https://dev.to/kate_astrid/we-understand-our-systems-less-than-we-think-49em",
+    "paragraphs": [
+      "Here's a little experiment for our next design review. Someone asks, \"Do we all know how login works...",
+      "Conteúdo selecionado automaticamente de DEV Community (#career) para apoiar sua jornada profissional."
+    ],
+    "references": [
+      {
+        "label": "Artigo original: We Understand Our Systems Less Than We Think",
+        "url": "https://dev.to/kate_astrid/we-understand-our-systems-less-than-we-think-49em"
+      },
+      {
+        "label": "Mais artigos #career no DEV Community",
+        "url": "https://dev.to/t/career"
+      }
+    ]
+  },
+  {
+    "id": "ext-devto-5331718-why-ai-matters-a-backend-engineer-s-view",
+    "area": "Carreira",
+    "title": "Why AI Matters — A Backend Engineer's View",
+    "date": "21 Dec 2026",
+    "summary": "Most conversations about AI focus on flashy demos. As a backend engineer, I see something quieter and...",
+    "imageUrl": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmuqmqz1ef7f4gme1r4r4.png",
+    "imageAlt": "Why AI Matters — A Backend Engineer's View",
+    "sourceName": "DEV Community",
+    "externalUrl": "https://dev.to/rinshid/why-ai-matters-a-backend-engineers-view-1o5j",
+    "paragraphs": [
+      "Most conversations about AI focus on flashy demos. As a backend engineer, I see something quieter and...",
+      "Conteúdo selecionado automaticamente de DEV Community (#career) para apoiar sua jornada profissional."
+    ],
+    "references": [
+      {
+        "label": "Artigo original: Why AI Matters — A Backend Engineer's View",
+        "url": "https://dev.to/rinshid/why-ai-matters-a-backend-engineers-view-1o5j"
+      },
+      {
+        "label": "Mais artigos #career no DEV Community",
+        "url": "https://dev.to/t/career"
+      }
+    ]
+  },
+  {
+    "id": "ext-devto-5331679-shadow-ai-in-a-development-team-how-to-keep-your-client-s-co",
+    "area": "Carreira",
+    "title": "Shadow AI in a development team: how to keep your client's code out of the chat?",
+    "date": "21 Dec 2026",
+    "summary": "It takes three seconds to paste a production stack trace into an AI chat. It takes much longer to...",
+    "imageUrl": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fu0t0gxb1fuo950yi37vm.jpg",
+    "imageAlt": "Shadow AI in a development team: how to keep your client's code out of the chat?",
+    "sourceName": "DEV Community",
+    "externalUrl": "https://dev.to/sunpietro/shadow-ai-in-a-development-team-how-to-keep-your-clients-code-out-of-the-chat-5gpi",
+    "paragraphs": [
+      "It takes three seconds to paste a production stack trace into an AI chat. It takes much longer to...",
+      "Conteúdo selecionado automaticamente de DEV Community (#career) para apoiar sua jornada profissional."
+    ],
+    "references": [
+      {
+        "label": "Artigo original: Shadow AI in a development team: how to keep your client's code out of the chat?",
+        "url": "https://dev.to/sunpietro/shadow-ai-in-a-development-team-how-to-keep-your-clients-code-out-of-the-chat-5gpi"
+      },
+      {
+        "label": "Mais artigos #career no DEV Community",
+        "url": "https://dev.to/t/career"
+      }
+    ]
+  },
+  {
+    "id": "rss-programaria-hiring-com-ia-como-as-entrevistas-mudaram",
+    "area": "Tecnologia & Mulheres",
+    "title": "Hiring com IA: como as entrevistas mudaram",
+    "date": "Wed, 11 Nov 2026",
+    "summary": "Como avaliar candidatos quando qualquer resposta pode ser gerada por IA? Entenda os impactos da tecnologia no recrutamento e quais formatos de entrevista estão funcionando melhor na era da inteligência artificial. The po...",
+    "imageAlt": "Hiring com IA: como as entrevistas mudaram",
+    "sourceName": "PrograMaria",
+    "externalUrl": "https://www.programaria.org/hiring-com-ia-como-as-entrevistas-mudaram/",
+    "paragraphs": [
+      "Como avaliar candidatos quando qualquer resposta pode ser gerada por IA? Entenda os impactos da tecnologia no recrutamento e quais formatos de entrevista estão funcionando melhor na era da inteligência artificial. The post Hiring com IA: como as entrevistas mudaram appeared first on PrograMaria ."
+    ],
+    "references": [
+      {
+        "label": "Matéria original em PrograMaria",
+        "url": "https://www.programaria.org/hiring-com-ia-como-as-entrevistas-mudaram/"
+      }
+    ]
+  },
+  {
+    "id": "rss-programaria-desenvolvendo-agentes-conversacionais",
+    "area": "Tecnologia & Mulheres",
+    "title": "Desenvolvendo agentes conversacionais",
+    "date": "Tue, 10 Nov 2026",
+    "summary": "Com base em uma aplicação real, descubra aprendizados práticos para desenvolver um agente conversacional com IA generativa, desde a definição de capacidades e organização de equipes até testes e avaliações em produção. T...",
+    "imageAlt": "Desenvolvendo agentes conversacionais",
+    "sourceName": "PrograMaria",
+    "externalUrl": "https://www.programaria.org/15240-2/",
+    "paragraphs": [
+      "Com base em uma aplicação real, descubra aprendizados práticos para desenvolver um agente conversacional com IA generativa, desde a definição de capacidades e organização de equipes até testes e avaliações em produção. The post Desenvolvendo agentes conversacionais appeared first on PrograMaria ."
+    ],
+    "references": [
+      {
+        "label": "Matéria original em PrograMaria",
+        "url": "https://www.programaria.org/15240-2/"
+      }
+    ]
+  },
+  {
+    "id": "rss-dev-career-entry-level-cybersecurity-jobs-san-diego-defence-biotech-and",
+    "area": "Carreira",
+    "title": "entry level cybersecurity jobs san diego: defence, biotech and tech hiring",
+    "date": "Mon, 21 Dec 2026",
+    "summary": "Entry level cybersecurity jobs in San Diego are shaped by defence contractors, biotech firms, healthcare providers and a growing technology sector. Many defence-linked roles require US citizenship and eligibility for a s...",
+    "imageAlt": "entry level cybersecurity jobs san diego: defence, biotech and tech hiring",
+    "sourceName": "DEV Career",
+    "externalUrl": "https://dev.to/worldcareershub/entry-level-cybersecurity-jobs-san-diego-defence-biotech-and-tech-hiring-5566",
+    "paragraphs": [
+      "Entry level cybersecurity jobs in San Diego are shaped by defence contractors, biotech firms, healthcare providers and a growing technology sector. Many defence-linked roles require US citizenship and eligibility for a security clearance, which can be an advantage for candidates who already hold one. Where juniors get hired Junior SOC analyst, IT support, security compliance assistant and network operations roles are typical first steps. Biotech and healthcare employers emphasise data protection and regulatory awareness, while defence work emphasises clearance, documentation and strict process. Building a credible profile Security+ and Network+ remain common baseline certifications, and hands-on practice with SIEM tools, ticketing systems and basic scripting strengthens applications. Document lab work honestly: what you built, what you detected and what you learned. Applying with focus Check clearance and citizenship requirements before spending time on an application. Browse current entry level cybersecurity jobs san diego related openings, match your resume keywords to the advert, and prepare examples of troubleshooting under pressure. FAQ Do defence roles require clearance? Many do, and adverts state the level required. Is a degree essential? Not always; certifications plus IT experience open many doors. Which sectors hire most juniors? Defence, healthcare, biotech and managed service providers."
+    ],
+    "references": [
+      {
+        "label": "Matéria original em DEV Career",
+        "url": "https://dev.to/worldcareershub/entry-level-cybersecurity-jobs-san-diego-defence-biotech-and-tech-hiring-5566"
+      }
+    ]
+  },
+  {
+    "id": "rss-dev-career-entry-level-cybersecurity-jobs-raleigh-nc-employers-and-firs",
+    "area": "Carreira",
+    "title": "entry level cybersecurity jobs raleigh nc: employers and first steps",
+    "date": "Mon, 21 Dec 2026",
+    "summary": "Entry level cybersecurity jobs in Raleigh NC sit inside a strong research and technology corridor, with banks, healthcare systems, universities and technology firms hiring SOC analysts, IT support staff moving into secur...",
+    "imageAlt": "entry level cybersecurity jobs raleigh nc: employers and first steps",
+    "sourceName": "DEV Career",
+    "externalUrl": "https://dev.to/worldcareershub/entry-level-cybersecurity-jobs-raleigh-nc-employers-and-first-steps-18dh",
+    "paragraphs": [
+      "Entry level cybersecurity jobs in Raleigh NC sit inside a strong research and technology corridor, with banks, healthcare systems, universities and technology firms hiring SOC analysts, IT support staff moving into security, and junior governance roles. Research Triangle employers value certifications plus hands-on lab practice. Roles to target first Help desk and IT support roles are a common entry point, alongside junior SOC analyst, security operations trainee and identity and access support positions. Read adverts carefully: many entry level postings still ask for a year of IT experience, so internships and home-lab projects help close the gap. Credentials that help CompTIA Security+, Network+ and vendor fundamentals such as Microsoft or AWS security basics appear frequently. Pair certificates with evidence: a documented home lab, capture-the-flag write-ups or a small detection project shows employers you can do the work, not only pass exams. Applying locally Tailor your resume to the employer's sector, since banking and healthcare emphasise compliance while technology firms emphasise cloud skills. Explore current entry level cybersecurity jobs raleigh nc related listings and apply early, as junior roles attract many applicants. FAQ Do I need a degree for entry level security roles? Some employers ask for one, but certifications and IT experience can substitute. Which certification should I take first? Security+ is the most common starting point in job adverts. Are remote junior roles available? Some, but many employers prefer juniors on site for mentoring."
+    ],
+    "references": [
+      {
+        "label": "Matéria original em DEV Career",
+        "url": "https://dev.to/worldcareershub/entry-level-cybersecurity-jobs-raleigh-nc-employers-and-first-steps-18dh"
+      }
+    ]
+  }
+]

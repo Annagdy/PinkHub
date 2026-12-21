@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# next.js
+.next/
+out/
+build/
+next-env.d.ts
+
+# python
+collector/.venv/
+collector/__pycache__/
+*.pyc
+
+# env
+.env
+.env.local
+.env.*.local
+
+# debug
+npm-debug.log*
