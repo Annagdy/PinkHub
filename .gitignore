@@ -21,3 +21,6 @@ collector/__pycache__/
 
 # debug
 npm-debug.log*
+
+# private images/info
+private/
