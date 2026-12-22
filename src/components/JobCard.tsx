@@ -32,15 +32,15 @@ export function JobCard({ job }: { job: JobOpportunity }) {
   };
 
   return (
-    <article className="flex flex-col justify-between rounded-2xl bg-[#f5ece4] p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <article className="min-w-0 flex flex-col justify-between rounded-2xl bg-[#f5ece4] p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <div>
         <div className="mb-3 flex items-start gap-3">
           <CompanyLogo src={job.companyLogo} company={job.company} />
           <div className="min-w-0">
-            <p className="truncate text-xs font-medium text-[#3f2622]/75">
+            <p className="line-clamp-3 break-words text-sm leading-relaxed text-[#3f2622]/90">
               {job.company}
             </p>
-            <h3 className="font-display line-clamp-2 text-xl leading-tight text-[#3f2622]">
+            <h3 className="font-display line-clamp-2 break-words text-xl leading-tight text-[#3f2622]">
               {job.title}
             </h3>
           </div>

@@ -236,8 +236,8 @@ function VagasContent() {
         </aside>
 
         {/* Lista de Vagas */}
-        <div className="flex-1">
-          <div className="mb-4 flex items-center justify-between">
+        <div className="min-w-0 flex-1">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <p className="text-sm font-semibold text-[#3f2622]">
               {filteredJobs.length}{" "}
               {filteredJobs.length === 1
