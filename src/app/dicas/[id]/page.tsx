@@ -6,10 +6,22 @@ import { CareerTip } from "@/types/pinkhub";
 
 const tips = tipsData as CareerTip[];
 
+/**
+ * Lista as rotas de dicas geradas no build estático.
+ *
+ * @returns Um `{ id }` para cada dica.
+ */
 export function generateStaticParams() {
   return tips.map((tip) => ({ id: tip.id }));
 }
 
+/**
+ * Página de uma dica; responde 404 se o identificador não existir.
+ *
+ * @param props - Propriedades da rota.
+ * @param props.params - Promessa com o `id` da dica.
+ * @returns O conteúdo da dica.
+ */
 export default async function DicaDetailPage({
   params,
 }: {

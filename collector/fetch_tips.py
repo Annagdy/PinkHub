@@ -27,11 +27,21 @@ RSS_FEEDS: list[tuple[str, str, str]] = [
 
 
 def slugify(value: str) -> str:
+    """Gera identificador seguro para URL estática.
+
+    :param value: Texto de origem.
+    :return: Slug com até 60 caracteres, ou ``"dica"`` se ficar vazio.
+    """
     slug = re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
     return slug[:60] or "dica"
 
 
 def clean_text(raw: str) -> str:
+    """Remove HTML e normaliza espaços.
+
+    :param raw: Texto de origem, possivelmente vazio.
+    :return: Texto puro.
+    """
     if not raw:
         return ""
     text = BeautifulSoup(raw, "html.parser").get_text(separator=" ")
@@ -39,7 +49,13 @@ def clean_text(raw: str) -> str:
 
 
 def fetch_devto_articles(tag: str = "womenintech", limit: int = 4) -> list[dict[str, Any]]:
-    """Coleta artigos públicos da API aberta do DEV Community."""
+    """Coleta artigos públicos da API do DEV Community.
+
+    :param tag: Tag pesquisada.
+    :param limit: Máximo de artigos.
+    :return: Lista de dicas no formato de ``CareerTip``.
+    :raises requests.RequestException: Se a consulta falhar.
+    """
     url = f"https://dev.to/api/articles?tag={tag}&per_page={limit}"
     resp = requests.get(url, timeout=15)
     resp.raise_for_status()
@@ -80,7 +96,16 @@ def fetch_devto_articles(tag: str = "womenintech", limit: int = 4) -> list[dict[
 
 
 def fetch_rss_feed(source_name: str, area: str, feed_url: str, limit: int = 3) -> list[dict[str, Any]]:
-    """Coleta notícias/dicas de qualquer feed RSS público."""
+    """Coleta notícias e dicas de um feed RSS público.
+
+    :param source_name: Nome exibido da fonte.
+    :param area: Área atribuída aos itens.
+    :param feed_url: Endereço do feed.
+    :param limit: Máximo de itens.
+    :return: Lista de dicas no formato de ``CareerTip``.
+    :raises requests.RequestException: Se a consulta falhar.
+    :raises xml.etree.ElementTree.ParseError: Se o XML for inválido.
+    """
     resp = requests.get(feed_url, timeout=15, headers={"User-Agent": "PinkHubBot/1.0"})
     resp.raise_for_status()
 
@@ -116,6 +141,10 @@ def fetch_rss_feed(source_name: str, area: str, feed_url: str, limit: int = 3) -
 
 
 def main() -> None:
+    """Atualiza ``src/data/tips.json``, mantendo os conteúdos editoriais no topo.
+
+    :return: Nada.
+    """
     existing: list[dict[str, Any]] = []
     if OUTPUT_JSON.exists():
         existing = json.loads(OUTPUT_JSON.read_text(encoding="utf-8"))

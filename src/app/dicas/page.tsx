@@ -4,6 +4,11 @@ import { TipCard } from "@/components/TipCard";
 
 const tips = tipsData as CareerTip[];
 
+/**
+ * Lista de dicas e recomendações.
+ *
+ * @returns O conteúdo da página.
+ */
 export default function DicasPage() {
   return (
     <div className="bg-pinkhub-fluid">

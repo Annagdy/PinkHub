@@ -6,12 +6,22 @@ import { useRouter } from "next/navigation";
 import { Map, Search, User } from "lucide-react";
 import { usePinkHub } from "@/context/PinkHubContext";
 
+/**
+ * Cabeçalho fixo com logo, busca de vagas e acesso à conta.
+ *
+ * @returns O cabeçalho.
+ */
 export function Header() {
   const router = useRouter();
   const { user } = usePinkHub();
   const [query, setQuery] = useState("");
   const [location, setLocation] = useState("");
 
+  /**
+   * Abre `/vagas` com o termo (`q`) e o local (`local`) na URL.
+   *
+   * @param e - Evento de envio da busca.
+   */
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     const params = new URLSearchParams();

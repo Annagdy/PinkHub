@@ -60,7 +60,11 @@ WOMEN_FOCUS_KEYWORDS = (
 
 
 def clean_html(raw_html: str) -> str:
-    """Decodifica entidades HTML, remove tags e normaliza espaços."""
+    """Decodifica entidades HTML, remove tags e normaliza espaços.
+
+    :param raw_html: Texto com HTML, possivelmente vazio.
+    :return: Texto puro.
+    """
     if not raw_html:
         return ""
     unescaped = html.unescape(html.unescape(raw_html))
@@ -70,7 +74,11 @@ def clean_html(raw_html: str) -> str:
 
 
 def slugify(value: str) -> str:
-    """Gera identificador seguro para URL estática."""
+    """Gera identificador seguro para URL estática.
+
+    :param value: Texto de origem.
+    :return: Slug com até 60 caracteres, ou ``"vaga"`` se ficar vazio.
+    """
     slug = re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
     return slug[:60] or "vaga"
 
@@ -78,7 +86,16 @@ def slugify(value: str) -> str:
 def resolve_company_logo(
     explicit_logo: str | None, company_name: str, job_url: str | None = None
 ) -> str:
-    """Usa a logo da API quando disponível ou busca favicon pelo domínio da empresa."""
+    """Escolhe a logo da empresa.
+
+    Usa a logo da API quando disponível; caso contrário, o favicon do domínio
+    da vaga (exceto de agregadores) ou de um domínio deduzido pelo nome.
+
+    :param explicit_logo: URL da logo informada pela API.
+    :param company_name: Nome da empresa.
+    :param job_url: Link da vaga.
+    :return: URL da imagem.
+    """
     if explicit_logo and explicit_logo.startswith("http"):
         return explicit_logo
     if job_url:
@@ -100,7 +117,11 @@ def resolve_company_logo(
 
 
 def classify_women_focus(text: str) -> tuple[bool, str]:
-    """Retorna (is_women_focused, selo) com base no texto da vaga."""
+    """Classifica o foco em mulheres com base em palavras-chave.
+
+    :param text: Título e descrição da vaga.
+    :return: Tupla ``(is_women_focused, selo)``.
+    """
     lower = text.lower()
     if any(k in lower for k in ("mulheres", "women", "afirmativa", "female")):
         return True, "Vaga Afirmativa Mulheres"
@@ -112,7 +133,12 @@ def classify_women_focus(text: str) -> tuple[bool, str]:
 
 
 def fetch_remotive(limit: int = 40) -> list[dict[str, Any]]:
-    """Coleta vagas públicas da Remotive API."""
+    """Coleta vagas públicas da Remotive API.
+
+    :param limit: Máximo de vagas a retornar (padrão: 40).
+    :return: Lista de vagas no formato de ``JobOpportunity``.
+    :raises requests.RequestException: Se a consulta à API falhar.
+    """
     url = "https://remotive.com/api/remote-jobs"
     resp = requests.get(url, timeout=20)
     resp.raise_for_status()
@@ -168,7 +194,14 @@ def fetch_remotive(limit: int = 40) -> list[dict[str, Any]]:
 
 
 def fetch_arbeitnow(limit: int = 40) -> list[dict[str, Any]]:
-    """Coleta vagas públicas da Arbeitnow API."""
+    """Coleta vagas públicas da Arbeitnow API.
+
+    A data de publicação registrada é a data da coleta.
+
+    :param limit: Máximo de vagas a retornar (padrão: 40).
+    :return: Lista de vagas no formato de ``JobOpportunity``.
+    :raises requests.RequestException: Se a consulta à API falhar.
+    """
     url = "https://www.arbeitnow.com/api/job-board-api"
     resp = requests.get(url, timeout=20)
     resp.raise_for_status()
@@ -228,7 +261,12 @@ def fetch_arbeitnow(limit: int = 40) -> list[dict[str, Any]]:
 
 
 def fetch_jobicy(limit: int = 40) -> list[dict[str, Any]]:
-    """Coleta vagas públicas multi-área da Jobicy API (sem chave)."""
+    """Coleta vagas públicas multi-área da Jobicy API (sem chave).
+
+    :param limit: Máximo de vagas a retornar (padrão: 40).
+    :return: Lista de vagas no formato de ``JobOpportunity``.
+    :raises requests.RequestException: Se a consulta à API falhar.
+    """
     url = f"https://jobicy.com/api/v2/remote-jobs?count={limit}"
     resp = requests.get(url, timeout=20, headers={"User-Agent": "PinkHubBot/1.0"})
     resp.raise_for_status()
@@ -283,7 +321,14 @@ def fetch_jobicy(limit: int = 40) -> list[dict[str, Any]]:
 
 
 def fetch_adzuna_br(limit: int = 40) -> list[dict[str, Any]]:
-    """Coleta vagas no Brasil (todas as áreas) via Adzuna API, se chaves no .env."""
+    """Coleta vagas no Brasil via Adzuna API.
+
+    Retorna lista vazia se ``ADZUNA_APP_ID`` ou ``ADZUNA_APP_KEY`` não existirem.
+
+    :param limit: Máximo de vagas a retornar (padrão: 40).
+    :return: Lista de vagas no formato de ``JobOpportunity``.
+    :raises requests.RequestException: Se a consulta à API falhar.
+    """
     app_id = os.getenv("ADZUNA_APP_ID")
     app_key = os.getenv("ADZUNA_APP_KEY")
     if not app_id or not app_key:
@@ -341,7 +386,14 @@ def fetch_adzuna_br(limit: int = 40) -> list[dict[str, Any]]:
 
 
 def fetch_jsearch_br(limit: int = 10) -> list[dict[str, Any]]:
-    """Coleta vagas do LinkedIn/Indeed/Glassdoor no Brasil via JSearch (RapidAPI)."""
+    """Coleta vagas do LinkedIn/Indeed/Glassdoor no Brasil via JSearch (RapidAPI).
+
+    Retorna lista vazia se ``RAPIDAPI_KEY`` não existir.
+
+    :param limit: Máximo de vagas a retornar (padrão: 10).
+    :return: Lista de vagas no formato de ``JobOpportunity``.
+    :raises requests.RequestException: Se a consulta à API falhar.
+    """
     api_key = os.getenv("RAPIDAPI_KEY")
     if not api_key:
         return []
@@ -420,7 +472,15 @@ def fetch_jsearch_br(limit: int = 10) -> list[dict[str, Any]]:
 
 
 def save_to_postgres(jobs: list[dict[str, Any]], database_url: str) -> None:
-    """Grava ou atualiza as vagas no PostgreSQL (opcional)."""
+    """Grava as vagas no PostgreSQL.
+
+    Em vagas já existentes, atualiza título, resumo, foco, selo e link.
+
+    :param jobs: Vagas normalizadas.
+    :param database_url: String de conexão do banco.
+    :return: Nada.
+    :raises psycopg.Error: Se a conexão ou a gravação falhar.
+    """
     import psycopg
 
     sql = """
@@ -461,6 +521,13 @@ def save_to_postgres(jobs: list[dict[str, Any]], database_url: str) -> None:
 
 
 def main() -> None:
+    """Coleta, deduplica, ordena e salva as vagas em ``src/data/jobs.json``.
+
+    Se ``DATABASE_URL`` existir, também sincroniza o PostgreSQL. Falhas de uma
+    fonte são avisadas no terminal e não interrompem as demais.
+
+    :return: Nada.
+    """
     collected: list[dict[str, Any]] = []
     for fetcher in (
         fetch_adzuna_br,

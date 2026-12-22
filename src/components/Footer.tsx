@@ -1,5 +1,10 @@
 import Link from "next/link";
 
+/**
+ * Rodapé com os links de navegação e institucionais.
+ *
+ * @returns O rodapé.
+ */
 export function Footer() {
   return (
     <footer className="border-t border-[#3f2622]/25 bg-[#f5f0e6] text-[#3f2622]">

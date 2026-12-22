@@ -15,6 +15,11 @@ const destaques = [
   },
 ];
 
+/**
+ * Página "Sobre a PinkHub".
+ *
+ * @returns O conteúdo da página.
+ */
 export default function SobrePage() {
   return (
     <section className="bg-pinkhub-notebook min-h-[70vh] px-4 py-10 sm:px-6 sm:py-14">

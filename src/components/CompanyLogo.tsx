@@ -3,6 +3,15 @@
 import React, { useState } from "react";
 import { Building2 } from "lucide-react";
 
+/**
+ * Logo da empresa, com iniciais ou ícone como alternativa se a imagem falhar.
+ *
+ * @param props - Propriedades do componente.
+ * @param props.src - URL da logo.
+ * @param props.company - Nome da empresa.
+ * @param props.sizeClass - Classes Tailwind de tamanho.
+ * @returns O quadro com a logo.
+ */
 export function CompanyLogo({
   src,
   company,

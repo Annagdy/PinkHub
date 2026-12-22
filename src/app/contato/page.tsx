@@ -2,6 +2,11 @@ import { Clock, ExternalLink, Github } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { Notebook } from "@/components/Notebook";
 
+/**
+ * Página de contato, com formulário e link para o repositório.
+ *
+ * @returns O conteúdo da página.
+ */
 export default function ContatoPage() {
   return (
     <section className="bg-pinkhub-notebook min-h-[70vh] px-4 py-10 text-[#3f2622] sm:px-6">

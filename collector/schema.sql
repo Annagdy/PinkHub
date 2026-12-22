@@ -1,5 +1,6 @@
 -- Schema PostgreSQL sugerido para PinkHub (Supabase / Neon / PostgreSQL)
 
+-- jobs: vagas normalizadas, gravadas por fetch_jobs.py
 CREATE TABLE IF NOT EXISTS jobs (
   id TEXT PRIMARY KEY,
   title TEXT NOT NULL,
@@ -27,6 +28,7 @@ CREATE TABLE IF NOT EXISTS jobs (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- saved_jobs: vagas salvas por usuária (ainda não usada pelo site)
 CREATE TABLE IF NOT EXISTS saved_jobs (
   user_id UUID NOT NULL,
   job_id TEXT NOT NULL REFERENCES jobs(id) ON DELETE CASCADE,

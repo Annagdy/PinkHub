@@ -1,57 +1,105 @@
 "use client";
 
-import React from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Bookmark, ChevronRight } from "lucide-react";
+import { Bookmark } from "lucide-react";
+import { JobOpportunity } from "@/types/pinkhub";
 import { usePinkHub } from "@/context/PinkHubContext";
+import { CompanyLogo } from "@/components/CompanyLogo";
+import { stripHtml } from "@/lib/text";
 
-export function JobDetailActions({
-  jobId,
-  applyUrl,
-}: {
-  jobId: string;
-  applyUrl: string;
-}) {
+/**
+ * Cartão resumido de uma vaga, com botão para salvar.
+ *
+ * @param props - Propriedades do componente.
+ * @param props.job - Vaga exibida.
+ * @returns O cartão.
+ */
+export function JobCard({ job }: { job: JobOpportunity }) {
   const router = useRouter();
   const { user, isSaved, toggleSaveJob } = usePinkHub();
-  const saved = isSaved(jobId);
+  const saved = isSaved(job.id);
 
+  /**
+   * Salva ou remove a vaga; sem sessão, redireciona para `/entrar`.
+   */
   const handleSave = () => {
     if (!user) {
       router.push("/entrar");
       return;
     }
-    toggleSaveJob(jobId);
+    toggleSaveJob(job.id);
   };
 
   return (
-    <div className="mt-5 space-y-3">
-      <a
-        href={applyUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex w-full items-center justify-center gap-1 rounded-xl bg-[#f7b8c8] px-4 py-2.5 text-base font-bold text-[#3f2622] shadow-xs transition hover:bg-[#f29cb3]"
-      >
-        <span>Candidatar-se</span>
-        <ChevronRight className="h-4 w-4" />
-      </a>
+    <article className="flex flex-col justify-between rounded-2xl bg-[#f5ece4] p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+      <div>
+        <div className="mb-3 flex items-start gap-3">
+          <CompanyLogo src={job.companyLogo} company={job.company} />
+          <div className="min-w-0">
+            <p className="truncate text-xs font-medium text-[#3f2622]/75">
+              {job.company}
+            </p>
+            <h3 className="font-display line-clamp-2 text-xl leading-tight text-[#3f2622]">
+              {job.title}
+            </h3>
+          </div>
+        </div>
 
-      <button
-        type="button"
-        onClick={handleSave}
-        className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#3f2622] px-4 py-2 text-sm font-bold text-[#3f2622] transition ${
-          saved ? "bg-[#fce7ec]" : "bg-[#f5ece4] hover:bg-[#fce7ec]"
-        }`}
-      >
-        <Bookmark className="h-4 w-4" fill={saved ? "currentColor" : "none"} />
-        <span>
-          {!user
-            ? "Entrar para Salvar"
-            : saved
-              ? "Vaga Salva"
-              : "Salvar Vaga"}
-        </span>
-      </button>
-    </div>
+        <div className="mb-3 flex flex-wrap gap-1.5">
+          <span className="rounded-full bg-[#fce7ec] px-2.5 py-0.5 text-[11px] font-semibold text-[#3f2622]">
+            {job.modality}
+          </span>
+          <span
+            className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-[#3f2622] ${
+              job.isWomenFocused ? "bg-[#f7b8c8]/80" : "bg-[#e7dcd6]"
+            }`}
+          >
+            {job.womenFocusTag}
+          </span>
+        </div>
+
+        <p className="line-clamp-3 text-sm leading-relaxed text-[#3f2622]/90">
+          {stripHtml(job.summary)}
+        </p>
+      </div>
+
+      <div className="mt-4 border-t border-[#3f2622]/40 pt-3">
+        <div className="flex items-center justify-between">
+          <button
+            type="button"
+            onClick={handleSave}
+            title={
+              user
+                ? saved
+                  ? "Remover vaga salva"
+                  : "Salvar vaga"
+                : "Entre no seu perfil para salvar vagas"
+            }
+            aria-label={
+              user
+                ? saved
+                  ? "Remover vaga salva"
+                  : "Salvar vaga"
+                : "Entre no seu perfil para salvar vagas"
+            }
+            className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg transition ${
+              saved
+                ? "bg-[#f29cb3] text-[#3f2622]"
+                : "bg-[#f7b8c8]/70 text-[#3f2622] hover:bg-[#f7b8c8]"
+            }`}
+          >
+            <Bookmark className="h-4 w-4" fill={saved ? "currentColor" : "none"} />
+          </button>
+
+          <Link
+            href={`/vagas/${job.id}`}
+            className="rounded-xl bg-[#f7b8c8] px-4 py-1.5 text-sm font-semibold text-[#3f2622] transition hover:bg-[#f29cb3]"
+          >
+            Ver Vaga
+          </Link>
+        </div>
+      </div>
+    </article>
   );
 }

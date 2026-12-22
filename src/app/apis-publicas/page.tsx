@@ -1,5 +1,10 @@
 import { Notebook } from "@/components/Notebook";
 
+/**
+ * Página que lista as APIs de origem das vagas.
+ *
+ * @returns O conteúdo da página.
+ */
 export default function ApisPublicasPage() {
   const sources = [
     {

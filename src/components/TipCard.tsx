@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { CareerTip } from "@/types/pinkhub";
 
+/**
+ * Cartão em estilo de jornal que leva ao detalhe da dica.
+ *
+ * @param props - Propriedades do componente.
+ * @param props.tip - Dica exibida.
+ * @returns O cartão clicável.
+ */
 export function TipCard({ tip }: { tip: CareerTip }) {
   return (
     <Link href={`/dicas/${tip.id}`} className="group relative block">

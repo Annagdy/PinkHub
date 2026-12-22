@@ -5,6 +5,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { usePinkHub } from "@/context/PinkHubContext";
 
+/**
+ * Tela de login e de cadastro.
+ *
+ * @returns O conteúdo da página.
+ */
 export default function EntrarPage() {
   const router = useRouter();
   const { user, register, login } = usePinkHub();
@@ -15,6 +20,11 @@ export default function EntrarPage() {
   const [nickname, setNickname] = useState("");
   const [email, setEmail] = useState("");
 
+  /**
+   * Cadastra ou autentica e, se der certo, abre o perfil.
+   *
+   * @param e - Evento de envio do formulário.
+   */
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");

@@ -10,6 +10,11 @@ const allJobs = jobsData as JobOpportunity[];
 
 const cardClass = "rounded-2xl border border-[#3f2622]/15 bg-white p-6";
 
+/**
+ * Perfil da usuária, dedicado às vagas salvas.
+ *
+ * @returns O conteúdo da página.
+ */
 export default function PerfilPage() {
   const { ready, user, savedIds, toggleSaveJob, logout } = usePinkHub();
 

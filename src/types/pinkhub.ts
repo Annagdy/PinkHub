@@ -1,3 +1,6 @@
+/**
+ * Vaga normalizada pelo coletor Python (`collector/fetch_jobs.py`).
+ */
 export interface JobOpportunity {
   id: string;
   title: string;
@@ -24,11 +27,17 @@ export interface JobOpportunity {
   sourceApi: string;
 }
 
+/**
+ * Link de referência exibido no fim de uma dica.
+ */
 export interface TipReference {
   label: string;
   url: string;
 }
 
+/**
+ * Dica ou notícia de carreira, editorial ou coletada de fonte externa.
+ */
 export interface CareerTip {
   id: string;
   area: string;

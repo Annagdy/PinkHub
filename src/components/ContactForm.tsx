@@ -10,7 +10,17 @@ const fieldClass =
 
 // O site é exportado como estático (sem servidor), então o formulário
 // abre o aplicativo de e-mail da usuária com a mensagem preenchida.
+/**
+ * Formulário de contato. O envio abre o aplicativo de e-mail da usuária.
+ *
+ * @returns O formulário.
+ */
 export function ContactForm() {
+  /**
+   * Monta o link `mailto:` com os campos preenchidos e o abre.
+   *
+   * @param e - Evento de envio do formulário.
+   */
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);

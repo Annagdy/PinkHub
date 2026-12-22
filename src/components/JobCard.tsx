@@ -8,11 +8,21 @@ import { usePinkHub } from "@/context/PinkHubContext";
 import { CompanyLogo } from "@/components/CompanyLogo";
 import { stripHtml } from "@/lib/text";
 
+/**
+ * Cartão resumido de uma vaga, com botão para salvar.
+ *
+ * @param props - Propriedades do componente.
+ * @param props.job - Vaga exibida.
+ * @returns O cartão.
+ */
 export function JobCard({ job }: { job: JobOpportunity }) {
   const router = useRouter();
   const { user, isSaved, toggleSaveJob } = usePinkHub();
   const saved = isSaved(job.id);
 
+  /**
+   * Salva ou remove a vaga; sem sessão, redireciona para `/entrar`.
+   */
   const handleSave = () => {
     if (!user) {
       router.push("/entrar");

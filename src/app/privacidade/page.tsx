@@ -15,6 +15,11 @@ const dados = [
   },
 ];
 
+/**
+ * Página da Política de Privacidade.
+ *
+ * @returns O conteúdo da página.
+ */
 export default function PrivacidadePage() {
   return (
     <section className="bg-pinkhub-notebook min-h-[70vh] px-4 pt-3 pb-10 sm:px-6">

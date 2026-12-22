@@ -1,3 +1,11 @@
+/**
+ * Folha de caderno com espiral, usada nas páginas institucionais.
+ *
+ * @param props - Propriedades do componente.
+ * @param props.title - Título principal da página.
+ * @param props.children - Conteúdo da folha.
+ * @returns O caderno com título e conteúdo.
+ */
 export function Notebook({
   title,
   children,

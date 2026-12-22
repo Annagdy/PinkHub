@@ -26,6 +26,13 @@ export const metadata: Metadata = {
     "Plataforma de vagas e oportunidades de carreira com foco em mulheres, reunindo vagas de APIs públicas e dicas práticas.",
 };
 
+/**
+ * Layout raiz: fontes, contexto, cabeçalho e rodapé.
+ *
+ * @param props - Propriedades do layout.
+ * @param props.children - Conteúdo da página atual.
+ * @returns O documento HTML.
+ */
 export default function RootLayout({
   children,
 }: Readonly<{

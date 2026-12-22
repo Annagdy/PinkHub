@@ -2,16 +2,25 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 
+/**
+ * Dados públicos da usuária conectada.
+ */
 export interface UserProfile {
   nickname: string;
   email: string;
 }
 
+/**
+ * Conta salva no navegador, com o hash da senha e o salt usado.
+ */
 interface Account extends UserProfile {
   salt: string;
   passwordHash: string;
 }
 
+/**
+ * Estado e ações disponibilizados por {@link usePinkHub}.
+ */
 interface PinkHubContextValue {
   ready: boolean;
   savedIds: string[];
@@ -37,6 +46,13 @@ const OLD_SAVED_KEY = "pinkhub_saved_jobs";
 const STORAGE_ERROR =
   "Não foi possível acessar o armazenamento seguro. Use um navegador atualizado e acesse o site por HTTPS.";
 
+/**
+ * Lê e interpreta um valor JSON do `localStorage`.
+ *
+ * @param key - Chave a ser lida.
+ * @param fallback - Valor usado se a chave não existir ou a leitura falhar.
+ * @returns O valor salvo ou o `fallback`.
+ */
 function readJson<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(key);
@@ -46,10 +62,24 @@ function readJson<T>(key: string, fallback: T): T {
   }
 }
 
+/**
+ * Converte bytes em uma string hexadecimal.
+ *
+ * @param bytes - Bytes a converter.
+ * @returns Dois caracteres hexadecimais por byte.
+ */
 const toHex = (bytes: Uint8Array) =>
   Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 
 // A senha nunca é salva em texto puro: guardamos só o hash PBKDF2 com salt.
+/**
+ * Deriva o hash da senha com PBKDF2 (SHA-256, 310.000 iterações).
+ *
+ * @param password - Senha digitada pela usuária.
+ * @param salt - Salt exclusivo da conta.
+ * @returns Hash em hexadecimal.
+ * @throws Se a Web Crypto API não estiver disponível (ex.: site sem HTTPS).
+ */
 async function hashPassword(password: string, salt: string) {
   const encoder = new TextEncoder();
   const key = await crypto.subtle.importKey(
@@ -67,11 +97,25 @@ async function hashPassword(password: string, salt: string) {
   return toHex(new Uint8Array(bits));
 }
 
+/**
+ * Fornece a sessão e as vagas salvas para toda a aplicação.
+ *
+ * As contas existem apenas no navegador atual, pois o site não tem servidor.
+ *
+ * @param props - Propriedades do componente.
+ * @param props.children - Árvore que terá acesso ao contexto.
+ * @returns O provider do contexto.
+ */
 export function PinkHubProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
   const [savedIds, setSavedIds] = useState<string[]>([]);
   const [user, setUser] = useState<UserProfile | null>(null);
 
+  /**
+   * Inicia a sessão e carrega as vagas salvas da conta.
+   *
+   * @param profile - Apelido e e-mail da conta.
+   */
   const startSession = ({ nickname, email }: UserProfile) => {
     localStorage.setItem(SESSION_KEY, JSON.stringify(email));
     setUser({ nickname, email });
@@ -90,6 +134,14 @@ export function PinkHubProvider({ children }: { children: React.ReactNode }) {
     setReady(true);
   }, []);
 
+  /**
+   * Cria uma conta e inicia a sessão.
+   *
+   * @param nickname - Apelido exibido no perfil.
+   * @param rawEmail - E-mail digitado; é salvo sem espaços e em minúsculas.
+   * @param password - Senha; apenas o hash é salvo.
+   * @returns `null` em caso de sucesso, ou a mensagem de erro.
+   */
   const register = async (nickname: string, rawEmail: string, password: string) => {
     const email = rawEmail.trim().toLowerCase();
     try {
@@ -120,6 +172,13 @@ export function PinkHubProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  /**
+   * Confere as credenciais e inicia a sessão.
+   *
+   * @param rawEmail - E-mail digitado.
+   * @param password - Senha digitada.
+   * @returns `null` em caso de sucesso, ou a mensagem de erro.
+   */
   const login = async (rawEmail: string, password: string) => {
     const email = rawEmail.trim().toLowerCase();
     try {
@@ -134,6 +193,9 @@ export function PinkHubProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  /**
+   * Encerra a sessão. A conta e as vagas salvas são mantidas.
+   */
   const logout = () => {
     setUser(null);
     setSavedIds([]);
@@ -144,6 +206,12 @@ export function PinkHubProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  /**
+   * Salva a vaga ou a remove, se já estiver salva.
+   *
+   * @param jobId - Identificador da vaga.
+   * @returns `false` se não houver usuária conectada; caso contrário, `true`.
+   */
   const toggleSaveJob = (jobId: string): boolean => {
     if (!user) return false;
     const next = savedIds.includes(jobId)
@@ -158,6 +226,12 @@ export function PinkHubProvider({ children }: { children: React.ReactNode }) {
     return true;
   };
 
+  /**
+   * Indica se a vaga está salva pela usuária conectada.
+   *
+   * @param jobId - Identificador da vaga.
+   * @returns `true` se estiver salva.
+   */
   const isSaved = (jobId: string) => Boolean(user) && savedIds.includes(jobId);
 
   return (
@@ -169,6 +243,12 @@ export function PinkHubProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+/**
+ * Acessa o contexto da PinkHub.
+ *
+ * @returns Sessão, vagas salvas e ações de conta.
+ * @throws Se for usado fora do {@link PinkHubProvider}.
+ */
 export function usePinkHub() {
   const ctx = useContext(PinkHubContext);
   if (!ctx) {

@@ -8,6 +8,11 @@ import { TipCard } from "@/components/TipCard";
 const jobs = jobsData as JobOpportunity[];
 const tips = tipsData as CareerTip[];
 
+/**
+ * Página inicial: banner, vagas em destaque e dicas.
+ *
+ * @returns O conteúdo da página.
+ */
 export default function HomePage() {
   const featuredJobs = [...jobs]
     .sort((a, b) => Number(b.isWomenFocused) - Number(a.isWomenFocused))
