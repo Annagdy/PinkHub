@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cherry_Bomb_One, Mulish } from "next/font/google";
 import "./globals.css";
+import jobsData from "@/data/jobs.json";
 import { PinkHubProvider } from "@/context/PinkHubContext";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -17,6 +18,8 @@ const mulish = Mulish({
   variable: "--font-body",
 });
 
+const jobIds = jobsData.map((job) => job.id);
+
 export const metadata: Metadata = {
   title: "PinkHub — Sua hub rosa de oportunidades",
   description:
@@ -31,7 +34,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`${cherryBombOne.variable} ${mulish.variable}`}>
       <body className="flex min-h-screen flex-col antialiased">
-        <PinkHubProvider>
+        <PinkHubProvider jobIds={jobIds}>
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

@@ -1,37 +1,29 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Bookmark, LogOut, User } from "lucide-react";
+import { Trash2, User } from "lucide-react";
+import jobsData from "@/data/jobs.json";
+import { JobOpportunity } from "@/types/pinkhub";
 import { usePinkHub } from "@/context/PinkHubContext";
 
+const allJobs = jobsData as JobOpportunity[];
+
+const cardClass = "rounded-2xl border border-[#3f2622]/15 bg-white p-6";
+
 export default function PerfilPage() {
-  const { user, savedIds, updateProfile, logoutMock } = usePinkHub();
+  const { ready, user, savedIds, toggleSaveJob, logout } = usePinkHub();
 
-  const [name, setName] = useState("");
-  const [area, setArea] = useState("Tecnologia");
-  const [preferredModality, setPreferredModality] = useState("Remoto");
-  const [bio, setBio] = useState("");
-  const [savedFeedback, setSavedFeedback] = useState(false);
-
-  useEffect(() => {
-    if (user) {
-      setName(user.name);
-      setArea(user.area || "Tecnologia");
-      setPreferredModality(user.preferredModality || "Remoto");
-      setBio(user.bio || "");
-    }
-  }, [user]);
+  if (!ready) return <section className="bg-pinkhub-section min-h-[70vh]" />;
 
   if (!user) {
     return (
       <section className="bg-pinkhub-section min-h-[70vh] px-4 py-14 sm:px-6">
-        <div className="mx-auto max-w-lg rounded-2xl bg-[#f5ece4] p-8 text-center shadow-sm">
+        <div className="mx-auto max-w-lg rounded-2xl bg-white p-8 text-center shadow-sm">
           <h1 className="font-display text-3xl text-[#3f2622]">
             Perfil não conectado
           </h1>
           <p className="mt-2 text-sm text-[#3f2622]/85">
-            Entre ou cadastre-se para acessar seu perfil e salvar vagas.
+            Entre ou cadastre-se para ver suas vagas salvas.
           </p>
           <Link
             href="/entrar"
@@ -44,152 +36,95 @@ export default function PerfilPage() {
     );
   }
 
-  const handleSaveProfile = (e: React.FormEvent) => {
-    e.preventDefault();
-    updateProfile({ name, area, preferredModality, bio });
-    setSavedFeedback(true);
-    setTimeout(() => setSavedFeedback(false), 2500);
-  };
+  const savedJobs = allJobs.filter((job) => savedIds.includes(job.id));
+  const total = savedJobs.length;
 
   return (
-    <section className="bg-pinkhub-section min-h-[70vh] px-4 py-10 sm:px-6">
-      <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-[280px_1fr] lg:items-start">
-        {/* Card resumo do perfil */}
-        <aside className="rounded-2xl border border-[#3f2622]/20 bg-[#f5ece4] p-6 shadow-sm">
-          <div className="flex flex-col items-center text-center">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#f7b8c8] text-[#3f2622]">
-              <User className="h-10 w-10" />
+    <section className="bg-pinkhub-section min-h-[70vh] px-4 py-10 text-[#3f2622] sm:px-6">
+      <div className="mx-auto max-w-6xl">
+        <h1 className="font-display text-4xl">Meu Perfil</h1>
+        <p className="mt-2 text-base">Acompanhe suas vagas salvas.</p>
+
+        <div className="mt-8 grid gap-6 lg:grid-cols-[320px_1fr] lg:items-start">
+          <aside className={cardClass}>
+            <div className="flex h-24 w-24 items-center justify-center rounded-full bg-[#ffc7c7]">
+              <User aria-hidden="true" className="h-12 w-12" />
             </div>
-            <h1 className="font-display mt-3 text-2xl text-[#3f2622]">
-              {user.name}
-            </h1>
-            <p className="text-xs text-[#3f2622]/75">{user.email}</p>
-          </div>
-
-          <div className="mt-6 space-y-2 border-t border-[#3f2622]/20 pt-4">
-            <Link
-              href="/salvas"
-              className="flex w-full items-center justify-between rounded-xl bg-[#fce7ec] px-4 py-2.5 text-sm font-bold text-[#3f2622] transition hover:bg-[#f7b8c8]"
-            >
-              <span className="flex items-center gap-2">
-                <Bookmark className="h-4 w-4" />
-                Vagas Salvas
-              </span>
-              <span className="rounded-full bg-white px-2 py-0.5 text-xs">
-                {savedIds.length}
-              </span>
-            </Link>
-
-            <button
-              type="button"
-              onClick={logoutMock}
-              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#3f2622] bg-white px-4 py-2 text-sm font-bold text-[#3f2622] transition hover:bg-[#fce7ec]"
-            >
-              <LogOut className="h-4 w-4" />
-              Sair da conta
-            </button>
-          </div>
-        </aside>
-
-        {/* Formulário de preferências do perfil */}
-        <div className="rounded-2xl border border-[#3f2622]/20 bg-[#f5ece4] p-6 shadow-sm sm:p-8">
-          <h2 className="font-display text-3xl text-[#3f2622]">Meu Perfil</h2>
-          <p className="mt-1 text-sm text-[#3f2622]/80">
-            Personalize seus dados e preferências de carreira na PinkHub.
-          </p>
-
-          <form onSubmit={handleSaveProfile} className="mt-6 space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label className="mb-1 block text-sm font-bold text-[#3f2622]">
-                  Nome
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-xl border border-[#3f2622]/25 bg-white px-3.5 py-2 text-sm focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1 block text-sm font-bold text-[#3f2622]">
-                  E-mail
-                </label>
-                <input
-                  type="email"
-                  disabled
-                  value={user.email}
-                  className="w-full rounded-xl border border-[#3f2622]/15 bg-[#e9dfd8] px-3.5 py-2 text-sm text-[#3f2622]/70"
-                />
-              </div>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label className="mb-1 block text-sm font-bold text-[#3f2622]">
-                  Área de interesse
-                </label>
-                <select
-                  value={area}
-                  onChange={(e) => setArea(e.target.value)}
-                  className="w-full rounded-xl border border-[#3f2622]/25 bg-white px-3.5 py-2 text-sm focus:outline-none"
-                >
-                  <option value="Tecnologia">Tecnologia</option>
-                  <option value="Dados">Dados</option>
-                  <option value="Design">Design</option>
-                  <option value="Produto">Produto</option>
-                  <option value="Marketing">Marketing</option>
-                  <option value="Atendimento / Operações">
-                    Atendimento / Operações
-                  </option>
-                </select>
-              </div>
-
-              <div>
-                <label className="mb-1 block text-sm font-bold text-[#3f2622]">
-                  Modalidade preferida
-                </label>
-                <select
-                  value={preferredModality}
-                  onChange={(e) => setPreferredModality(e.target.value)}
-                  className="w-full rounded-xl border border-[#3f2622]/25 bg-white px-3.5 py-2 text-sm focus:outline-none"
-                >
-                  <option value="Remoto">Remoto</option>
-                  <option value="Híbrido">Híbrido</option>
-                  <option value="Presencial">Presencial</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label className="mb-1 block text-sm font-bold text-[#3f2622]">
-                Sobre você / objetivos
-              </label>
-              <textarea
-                rows={4}
-                value={bio}
-                onChange={(e) => setBio(e.target.value)}
-                placeholder="Conte brevemente sua experiência e o que busca nos próximos passos..."
-                className="w-full rounded-xl border border-[#3f2622]/25 bg-white px-3.5 py-2 text-sm focus:outline-none"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <h2 className="font-display mt-5 text-3xl break-words">
+              {user.nickname}
+            </h2>
+            <p className="mt-1 text-sm break-all">{user.email}</p>
+            <p className="mt-4 inline-block rounded-lg bg-[#f8d7d9] px-3 py-1.5 text-sm font-bold">
+              {total} {total === 1 ? "vaga salva" : "vagas salvas"}
+            </p>
+            <div className="mt-5 border-t border-[#3f2622]/20 pt-5">
               <button
-                type="submit"
-                className="cursor-pointer rounded-xl bg-[#f7b8c8] px-6 py-2.5 text-sm font-bold text-[#3f2622] transition hover:bg-[#f29cb3]"
+                type="button"
+                onClick={logout}
+                className="w-full cursor-pointer rounded-xl border border-[#3f2622] px-4 py-2.5 text-sm font-bold transition hover:bg-[#fce7ec]"
               >
-                Salvar alterações
+                Sair da conta
               </button>
-              {savedFeedback && (
-                <span className="text-sm font-semibold text-[#3f2622]">
-                  Perfil atualizado!
-                </span>
-              )}
             </div>
-          </form>
+          </aside>
+
+          <div className={cardClass}>
+            <h2 className="font-display text-2xl">Vagas Salvas</h2>
+            <p className="mt-1 text-sm">
+              Oportunidades guardadas para candidatura
+            </p>
+
+            {total === 0 && (
+              <p className="mt-6 text-sm">
+                Você ainda não salvou nenhuma vaga.{" "}
+                <Link href="/vagas" className="font-bold underline">
+                  Explorar vagas
+                </Link>
+              </p>
+            )}
+
+            <ul className="mt-6 space-y-5">
+              {savedJobs.map((job) => (
+                <li
+                  key={job.id}
+                  className="rounded-xl border border-[#3f2622]/15 bg-[#fdf9f6] p-5"
+                >
+                  <h3 className="text-lg font-bold">{job.title}</h3>
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-sm">
+                    <span>{job.company}</span>
+                    <span aria-hidden="true">•</span>
+                    <span className="rounded-md bg-[#f8d7d9] px-2.5 py-0.5">
+                      {job.modality}
+                    </span>
+                    <span aria-hidden="true">•</span>
+                    <span className="rounded-md bg-[#f5ece4] px-2.5 py-0.5">
+                      {job.area}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-xs">
+                    {job.womenFocusTag} • {job.publishedLabel}
+                  </p>
+                  <div className="mt-4 flex items-center gap-5">
+                    <Link
+                      href={`/vagas/${job.id}`}
+                      className="rounded-lg bg-[#3f2622] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#5a3a34]"
+                    >
+                      Ver vaga
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => toggleSaveJob(job.id)}
+                      aria-label={`Remover ${job.title} das vagas salvas`}
+                      className="flex cursor-pointer items-center gap-2 text-sm font-bold hover:underline"
+                    >
+                      <Trash2 aria-hidden="true" className="h-4 w-4" />
+                      Remover
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

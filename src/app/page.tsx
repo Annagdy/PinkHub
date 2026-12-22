@@ -30,7 +30,7 @@ export default function HomePage() {
             className="absolute inset-0 bg-gradient-to-r from-[#f3bfd0] via-[#f6cad7]/92 to-transparent md:via-[#f6cad7]/70"
           />
 
-          <div className="relative z-10 max-w-md space-y-4 px-8 py-10 sm:px-14 sm:py-12">
+          <div className="relative z-10 max-w-xl space-y-4 px-8 py-10 sm:px-14 sm:py-12">
             <div className="inline-flex items-center gap-2.5">
               <img
                 src="/images/logo.svg"
@@ -42,8 +42,8 @@ export default function HomePage() {
                 <span className="font-normal">Hub</span>
               </span>
             </div>
-            <h1 className="font-display text-4xl leading-tight text-[#3f2622] sm:text-5xl">
-              Sua hub rosa de oportunidades!
+            <h1 className="font-display text-3xl leading-tight text-[#3f2622] sm:text-4xl">
+              Sua hub de oportunidades em cor de rosa!
             </h1>
           </div>
         </div>

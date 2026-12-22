@@ -38,3 +38,51 @@ body {
 .bg-hero-banner {
   background: linear-gradient(90deg, #f3bfd0 0%, #f7ceda 55%, #f5f0e6 100%);
 }
+
+/* Páginas institucionais: caderno e traço de giz de cera */
+.bg-pinkhub-notebook {
+  background: linear-gradient(180deg, #f5f0e6 0%, #ffc7c7 100%);
+}
+
+.notebook-paper {
+  background: #fffefb;
+  box-shadow: 0 0 8px rgba(63, 38, 34, 0.2);
+}
+
+.notebook-spiral {
+  background: url("/images/caderno/espiral.png") top left / 100% auto;
+  background-repeat: no-repeat round;
+}
+
+/* Pauta: acompanha a altura de linha definida em --linha */
+.notebook-lines {
+  --linha: 1.625rem;
+  line-height: var(--linha);
+  padding-right: 1.25rem;
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2714%27%20height%3D%2760%27%3E%3Cpath%20transform%3D%27translate%280%2036%29%27%20fill%3D%27%23f27eb0%27%20opacity%3D%27.7%27%20d%3D%27M7%2012C-4%205%202-2%207%203c5-5%2011%202%200%209z%27/%3E%3C/svg%3E"),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(var(--linha) - 3px),
+      rgba(242, 126, 176, 0.28) calc(var(--linha) - 3px) calc(var(--linha) - 1px),
+      transparent calc(var(--linha) - 1px) var(--linha)
+    );
+  background-repeat: repeat-y, repeat;
+  background-position: right top, left top;
+}
+
+@media (min-width: 640px) {
+  .notebook-lines {
+    --linha: 1.875rem;
+  }
+}
+
+.crayon-box {
+  border: 8px solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27120%27%20height%3D%27120%27%3E%3Cfilter%20id%3D%27f%27%20x%3D%27-20%25%27%20y%3D%27-20%25%27%20width%3D%27140%25%27%20height%3D%27140%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.8%27%20numOctaves%3D%272%27/%3E%3CfeDisplacementMap%20in%3D%27SourceGraphic%27%20scale%3D%275%27/%3E%3C/filter%3E%3Crect%20x%3D%275%27%20y%3D%275%27%20width%3D%27110%27%20height%3D%27110%27%20rx%3D%2714%27%20fill%3D%27none%27%20stroke%3D%27%2377706c%27%20stroke-width%3D%273%27%20filter%3D%27url%28%23f%29%27/%3E%3C/svg%3E") 16 stretch;
+}
+
+.crayon-box-pink {
+  border: 8px solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27120%27%20height%3D%27120%27%3E%3Cfilter%20id%3D%27f%27%20x%3D%27-20%25%27%20y%3D%27-20%25%27%20width%3D%27140%25%27%20height%3D%27140%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.8%27%20numOctaves%3D%272%27/%3E%3CfeDisplacementMap%20in%3D%27SourceGraphic%27%20scale%3D%275%27/%3E%3C/filter%3E%3Crect%20x%3D%275%27%20y%3D%275%27%20width%3D%27110%27%20height%3D%27110%27%20rx%3D%2714%27%20fill%3D%27none%27%20stroke%3D%27%23ee6fa8%27%20stroke-width%3D%273%27%20filter%3D%27url%28%23f%29%27/%3E%3C/svg%3E") 16 stretch;
+}

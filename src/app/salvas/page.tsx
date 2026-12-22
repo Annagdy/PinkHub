@@ -40,7 +40,7 @@ export default function SalvasPage() {
         <div className="mb-6">
           <h1 className="font-display text-3xl text-[#3f2622]">Vagas Salvas</h1>
           <p className="mt-1 text-sm text-[#3f2622]/80">
-            Suas oportunidades favoritas, {user.name}, ficam guardadas aqui
+            Suas oportunidades favoritas, {user.nickname}, ficam guardadas aqui
             para revisar com calma.
           </p>
         </div>

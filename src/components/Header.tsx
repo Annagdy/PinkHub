@@ -3,12 +3,12 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Bookmark, Map, Search, User } from "lucide-react";
+import { Map, Search, User } from "lucide-react";
 import { usePinkHub } from "@/context/PinkHubContext";
 
 export function Header() {
   const router = useRouter();
-  const { user, savedIds } = usePinkHub();
+  const { user } = usePinkHub();
   const [query, setQuery] = useState("");
   const [location, setLocation] = useState("");
 
@@ -76,18 +76,6 @@ export function Header() {
         <div className="order-2 flex items-center gap-2 lg:order-3">
           {user ? (
             <>
-              <Link
-                href="/salvas"
-                className="flex items-center gap-1.5 rounded-full border border-[#3f2622] bg-[#f5f0e6] px-3.5 py-1.5 text-sm font-semibold text-[#3f2622] transition hover:bg-[#fce7ec]"
-              >
-                <Bookmark className="h-4 w-4" />
-                <span>Salvas</span>
-                {savedIds.length > 0 && (
-                  <span className="rounded-full bg-[#ffc7c7] px-1.5 text-xs">
-                    {savedIds.length}
-                  </span>
-                )}
-              </Link>
               <Link
                 href="/perfil"
                 className="flex items-center gap-1.5 rounded-full bg-[#ffc7c7] px-4 py-1.5 text-sm font-semibold text-[#3f2622] transition hover:bg-[#f7b2c4]"

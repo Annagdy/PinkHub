@@ -35,11 +35,6 @@ export function Footer() {
                 Dicas e Recomendações
               </Link>
             </li>
-            <li>
-              <Link href="/salvas" className="hover:underline">
-                Vagas Salvas
-              </Link>
-            </li>
           </ul>
         </div>
 
