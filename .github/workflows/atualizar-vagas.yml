@@ -1,0 +1,59 @@
+name: Atualizar vagas e publicar
+
+on:
+  schedule:
+    # A cada 6 horas (horário em UTC)
+    - cron: "17 */6 * * *"
+  workflow_dispatch: # botão "Run workflow" para rodar na hora
+
+concurrency:
+  group: publicar-site
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Baixar o projeto
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências do coletor
+        run: pip install -r collector/requirements.txt
+
+      - name: Coletar vagas
+        run: python collector/fetch_jobs.py
+        env:
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+
+      - name: Coletar dicas
+        run: python collector/fetch_tips.py
+
+      - name: Instalar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Gerar o site
+        run: |
+          npm ci
+          npm run build
+
+      - name: Enviar para a HostGator
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./out/
+          server-dir: public_html/
