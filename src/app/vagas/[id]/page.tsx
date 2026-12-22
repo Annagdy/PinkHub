@@ -10,19 +10,19 @@ import { stripHtml } from "@/lib/text";
 const jobs = jobsData as JobOpportunity[];
 
 /**
- * Lista as rotas de vagas geradas no build estático.
+ * Informa ao Next.js quais páginas de vaga devem ser geradas no build.
  *
- * @returns Um `{ id }` para cada vaga.
+ * @returns Um parâmetro `id` para cada vaga do `jobs.json`.
  */
 export function generateStaticParams() {
   return jobs.map((job) => ({ id: job.id }));
 }
 
 /**
- * Lista com marcadores de coração.
+ * Lista com um coração como marcador de cada item.
  *
  * @param props - Propriedades do componente.
- * @param props.items - Textos dos itens.
+ * @param props.items - Textos exibidos, um por linha.
  * @returns A lista.
  */
 function HeartList({ items }: { items: string[] }) {
@@ -42,11 +42,12 @@ function HeartList({ items }: { items: string[] }) {
 }
 
 /**
- * Página de uma vaga; responde 404 se o identificador não existir.
+ * Página de detalhes de uma vaga, com descrição, requisitos, benefícios,
+ * dados da empresa e ações de candidatura.
  *
- * @param props - Propriedades da rota.
- * @param props.params - Promessa com o `id` da vaga.
- * @returns O conteúdo da vaga.
+ * @param props - Propriedades da página.
+ * @param props.params - Promise com o `id` da vaga vindo da URL.
+ * @returns O conteúdo da página; exibe a página 404 se a vaga não existir.
  */
 export default async function VagaDetailPage({
   params,

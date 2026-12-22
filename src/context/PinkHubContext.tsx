@@ -104,12 +104,22 @@ async function hashPassword(password: string, salt: string) {
  *
  * @param props - Propriedades do componente.
  * @param props.children - Árvore que terá acesso ao contexto.
+ * @param props.jobIds - IDs das vagas que existem atualmente.
  * @returns O provider do contexto.
  */
-export function PinkHubProvider({ children }: { children: React.ReactNode }) {
+export function PinkHubProvider({
+  children,
+  jobIds,
+}: {
+  children: React.ReactNode;
+  jobIds: string[];
+}) {
   const [ready, setReady] = useState(false);
   const [savedIds, setSavedIds] = useState<string[]>([]);
   const [user, setUser] = useState<UserProfile | null>(null);
+
+  // Esconde IDs salvos de vagas que não existem mais (sem apagá-los).
+  const visibleSavedIds = savedIds.filter((id) => jobIds.includes(id));
 
   /**
    * Inicia a sessão e carrega as vagas salvas da conta.
@@ -236,7 +246,16 @@ export function PinkHubProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <PinkHubContext.Provider
-      value={{ ready, savedIds, toggleSaveJob, isSaved, user, register, login, logout }}
+      value={{
+        ready,
+        savedIds: visibleSavedIds,
+        toggleSaveJob,
+        isSaved,
+        user,
+        register,
+        login,
+        logout,
+      }}
     >
       {children}
     </PinkHubContext.Provider>
