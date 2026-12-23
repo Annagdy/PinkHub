@@ -13,7 +13,7 @@ concurrency:
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
 
     steps:
       - name: Baixar o projeto
@@ -56,4 +56,4 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./out/
-          server-dir: ./
+          server-dir: ./ # a conta FTP já deve abrir na pasta do site
