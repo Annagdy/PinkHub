@@ -52,6 +52,11 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/pitch" className="hover:underline">
+                Pitch do Projeto
+              </Link>
+            </li>
+            <li>
               <Link href="/privacidade" className="hover:underline">
                 Política de Privacidade
               </Link>
