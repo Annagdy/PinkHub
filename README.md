@@ -138,6 +138,9 @@ Cadastre em **Settings → Secrets and variables → Actions**:
 
 ---
 
-## 🎬 Links futuros
 
-- **Pitch (vídeo):** *Em breve — link do vídeo de apresentação do projeto será adicionado aqui.*
+## 🎬 Pitch
+
+- Assista na [página de pitch](https://annabeatrizbarbosade1797442602727.1280091.meusitehostgator.com.br/pitch/)
+ou
+- Youtube: [link do youtube](https://youtu.be/FxQApMhwH40)
